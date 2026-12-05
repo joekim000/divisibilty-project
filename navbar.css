@@ -1,0 +1,28 @@
+h1 {
+  text-align: center;
+  padding: 5px;
+}
+
+.navbar ul {
+  list-style-type: none;
+  background-color: blue;
+  padding: 0px;
+  margin: 0px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
+
+.navbar a:hover {
+  background-color: rgb(18, 126, 180);
+}
+
+.nav-list {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+}
