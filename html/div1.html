@@ -1,13 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Divisibility by 1</title>
-  <link rel="stylesheet" href="../stylesheet/style1.css">
-  <link rel="stylesheet" href="../navbar.css">
-</head>
-<body>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Divisibility by 1</title>
+    <link rel="stylesheet" href="../stylesheet/style1.css" />
+    <link rel="stylesheet" href="../navbar.css" />
+    <script src="../script/script1.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Divisibility Rules for 1</h1>
+      <nav class="navbar">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./div1.html">1</a></li>
+          <li><a href="#">2</a></li>
+          <li><a href="#">3</a></li>
+          <li><a href="#">4</a></li>
+          <li><a href="#">5</a></li>
+          <li><a href="#">6</a></li>
+          <li><a href="#">8</a></li>
+          <li><a href="#">9</a></li>
+          <li><a href="#">10</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Input a dividend</h2>
+      <p>Please input your dividend here and hit the submit button so that I can show you step by step display on how to find if the dividend is divisible by 1. (Dividend is the Number you are testing to see if it is divisible by 1.)</p>
+      <form id="number-form">
+        <label for="user-number" id="label">Enter your Dividend:</label>
+        <input type="number" id="user-number" required />
+        <button type="submit">Run the Divisibility test</button>
+      </form>
+
+      <div id="output-screen"></div>
+    </main>
+  </body>
 </html>
