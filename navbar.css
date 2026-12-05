@@ -6,6 +6,7 @@ h1 {
 .navbar ul {
   list-style-type: none;
   background-color: blue;
+  font-size: 3em;
   padding: 0px;
   margin: 0px;
 }
@@ -22,7 +23,9 @@ h1 {
 
 .nav-list {
   display: flex;
+  flex: 1;
   gap: 2rem;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
 }
