@@ -20,8 +20,8 @@ function handleSubmit(event) {
 
   // 2. Print out your step-by-step paragraphs at the end
   printLine(`You entered a dividend of: ${num}`);
-  printLine(`Every whole number is divisible by 1.`);
-  printLine(`Result: ${num} ÷ 1 = ${num}.`);
+  /*printLine(`Every whole number is divisible by 1.`);
+  printLine(`Result: ${num} ÷ 1 = ${num}.`);*/
 
   numberInput.value = "";
 }

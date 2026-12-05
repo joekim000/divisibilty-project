@@ -1,4 +1,4 @@
-h1 {
+h1,h2 {
   text-align: center;
   padding: 5px;
 }
@@ -6,7 +6,7 @@ h1 {
 .navbar ul {
   list-style-type: none;
   background-color: blue;
-  font-size: 5.3em;
+  font-size: 4.9em;
   padding: 0px;
   margin: 0px;
 }
