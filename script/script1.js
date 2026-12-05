@@ -1,14 +1,27 @@
 const form = document.querySelector("#number-form");
-const dividendInput = document.querySelector("#user-number");
-const displayArea = document.querySelector("#display-area");
+const numberInput = document.querySelector("#user-number");
+const outputScreen = document.querySelector("#output-screen");
+
+// Reusable helper to print one paragraph line at a time
+function printLine(text) {
+  const line = document.createElement("p");
+  line.textContent = text;
+  outputScreen.append(line);
+}
 
 form.addEventListener("submit", (event) => {
-  // 1. Prevent the form from reloading the page
   event.preventDefault();
+  outputScreen.innerHTML = ""; // Clears previous run when submitted again
 
-  // 2. Get the string value and convert it to a real number
-  const numericValue = Number(dividendInput.value);
+  const num = Number(numberInput.value);
 
-  // 3. Display it safely in the HTML
-  displayArea.textContent = numericValue;
+  // 1. Write your algorithm logic here
+  // (Do your math, variables, and if/else checks first)
+
+  // 2. Print out your step-by-step paragraphs at the end
+  printLine(`You entered: ${num}`);
+  printLine(`Every whole number is divisible by 1.`);
+  printLine(`Result: ${num} ÷ 1 = ${num}.`);
+
+  numberInput.value = "";
 });
