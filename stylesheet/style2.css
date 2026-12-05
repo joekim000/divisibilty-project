@@ -1,0 +1,28 @@
+* {
+  margin: 0px;
+  box-sizing: border-box;
+}
+
+main,
+h2,
+p {
+  padding: 5px;
+  font-size: 1.50em;
+}
+
+h1 {
+  padding: 5px;
+  font-size: 3.2em;
+}
+
+#number-form,#label,#user-number,button {
+  padding: 5px;
+  margin: 5px;
+  font-size: 1.15em;
+}
+
+#output-screen {
+  padding: 5px;
+  margin: 5px;
+  font-size: 1em;
+}
