@@ -36,5 +36,7 @@ function handleSubmit(event) {
 
   printLine(`Step two: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
+
+  /* Step 3: Check the last digit to determine if divisibility of 2 is true
 }
 form.addEventListener("submit", handleSubmit);
