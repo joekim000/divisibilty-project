@@ -18,11 +18,23 @@ function handleSubmit(event) {
   // 1. Write your algorithm logic here
   // (Do your math, variables, and if/else checks first)
 
-  // 2. Print out your step-by-step paragraphs at the end
-  printLine(`You entered a dividend of: ${num}`);
-  /*printLine(`Every whole number is divisible by 1.`);
-  printLine(`Result: ${num} ÷ 1 = ${num}.`);*/
+  // 2. Print out your step-by-step paragraphs after each step of your algorithm
+  
+  /* Step one: Print out the dividend */
+  printLine(`Step one: You entered a dividend of ${num}`);
 
+  /* Step 2: Separate the number into single digits.*/
+
+  const divisor = 2, digits = [];
+  let quotient, i = 1, absNum = Math.abs(num);
+
+  do {
+    digits.unshift(absNum%10);
+    absNum = Math.floor(absNum/10);
+    i++;
+  } while (absNum>0);
+
+  printLine(`Step two: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 }
 form.addEventListener("submit", handleSubmit);
