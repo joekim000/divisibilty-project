@@ -25,13 +25,8 @@ function handleSubmit(event) {
 
   // Step 2: Separate the number into single digits.
 
-  const digits = [];
+  const digits = splitDigits(num);
   let absNum = Math.abs(num);
-
-  do {
-    digits.unshift(absNum % 10);
-    absNum = Math.floor(absNum / 10);
-  } while (absNum > 0);
 
   printLine(`Step two: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
