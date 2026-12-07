@@ -20,10 +20,10 @@ function handleSubmit(event) {
 
   // 2. Print out your step-by-step paragraphs after each step of your algorithm
   
-  /* Step one: Print out the dividend */
+  // Step one: Print out the dividend
   printLine(`Step one: You entered a dividend of ${num}`);
 
-  /* Step 2: Separate the number into single digits.*/
+  // Step 2: Separate the number into single digits.
 
   const divisor = 2, digits = [];
   let quotient, i = 1, absNum = Math.abs(num);
@@ -37,6 +37,13 @@ function handleSubmit(event) {
   printLine(`Step two: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  /* Step 3: Check the last digit to determine if divisibility of 2 is true
+  // Step 3: Check the last digit to determine if divisibility of 2 is true
 }
 form.addEventListener("submit", handleSubmit);
+
+const randomBtn = document.querySelector("#random-btn");
+
+randomBtn.addEventListener("click", () => {
+  numberInput.value = Math.floor(Math.random() * 10000) + 1;
+  form.requestSubmit();
+});

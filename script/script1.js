@@ -21,8 +21,16 @@ function handleSubmit(event) {
   // 2. Print out your step-by-step paragraphs at the end
   printLine(`Step one: You entered a dividend of ${num}`);
   printLine(`Step two: Every whole number is divisible by 1.`);
-  printLine(`Final Result: ${num} ÷ 1 = ${num}.`);
+  printLine(`Final Result: ${num} ÷ 1 = ${num}`);
 
   numberInput.value = "";
 }
 form.addEventListener("submit", handleSubmit);
+
+const randomBtn = document.querySelector("#random-btn");
+
+randomBtn.addEventListener("click", () => {
+  numberInput.value = Math.floor(Math.random() * 10000) + 1;
+  form.requestSubmit();
+});
+
