@@ -26,3 +26,16 @@ function isDivisibleBy2(num) {
   }
   return isDivisible;
 }
+
+function isDivisibleBy5(num) {
+  const digits = splitDigits(num);
+  const testNum = digits[digits.length - 1];
+  let isDivisible;
+
+  if (testNum % 5 === 0) {
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
+}
