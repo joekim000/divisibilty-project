@@ -1,0 +1,28 @@
+// helpers.js — Shared helper functions (standard function declarations only)
+
+function splitDigits(num) {
+  // Move your existing Math.abs + do...while digit-splitting logic here
+  // and return the digits array
+  const digits = [];
+  let absNum = Math.abs(num);
+
+  do {
+    digits.unshift(absNum % 10);
+    absNum = Math.floor(absNum / 10);
+  } while (absNum > 0);
+  return digits;
+}
+
+function isDivisibleBy2(num) {
+  // Pure math check returning true or false (helpful later for Rule 6)
+  const digits = splitDigits(num);
+  const testNum = digits[digits.length - 1];
+  let isDivisible;
+
+  if (testNum % 2 === 0) {
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
+}
