@@ -20,10 +20,6 @@ h2 {
   text-align: center;
 }
 
-.navbar a:hover {
-  background-color: rgb(18, 126, 180);
-}
-
 .nav-list {
   display: flex;
   flex: 1;
@@ -31,4 +27,29 @@ h2 {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
+}
+
+li {
+  position: relative;
+}
+
+ul li ul {
+  visibility: hidden;
+  opacity: 0;
+  min-width: 2rem;
+  position: absolute;
+  transition: all 0.5s ease;
+  margin-top: 0.1rem;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-item:focus-within > .dropdown {
+  visibility: visible;
+  opacity: 1;
+}
+
+.navbar .dropdown {
+  font-size: 1.7rem;
 }
