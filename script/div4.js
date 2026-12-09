@@ -41,11 +41,34 @@ function handleSubmit(event) {
 
   printLine(`Step 4: Check if ${combinedNum} is divisible by 4`);
 
-  if (combinedNum % 4 === 0) {
-    printLine(`Step 5: ${combinedNum} is divisible by 4.`);
+  printLine(
+    `Step 5: A number is divisible by 4 if you can divide it evenly by 2 twice.`,
+  );
+
+  if (combinedNum % 2 === 0) {
+    printLine(`Step 6: ${combinedNum} ÷ 2 = ${Math.floor(combinedNum / 2)}`);
+    if (combinedNum % 2 === 0 && (combinedNum / 2) % 2 === 0) {
+      printLine(`Step 7: ${combinedNum / 2} ÷ 2 = ${combinedNum / 2 / 2}`);
+    } else {
+      printLine(`Step 7: ${combinedNum / 2} ÷ 2 = ${combinedNum / 2 / 2}`);
+      printLine(`Step 8: ${combinedNum} is not divisible by 4`);
+    }
   } else {
-    printLine(`Step 5: ${combinedNum} is not divisible by 4.`);
+    printLine(`Step 6: ${combinedNum} ÷ 2 = ${combinedNum / 2}`);
+    printLine(`Step 7: ${combinedNum} is not divisible by 4`);
   }
+
+  /*printLine(`Step 6: ${combinedNum} ÷ 2 = ${Math.floor(num / 2)}`);
+
+  printLine(
+    `Step 7: ${Math.floor(combinedNum) / 2} ÷ 2 = ${Math.floor(num / 2)}`,
+  );
+
+  if (combinedNum % 4 === 0) {
+    printLine(`Step 8: ${combinedNum} is divisible by 4.`);
+  } else {
+    printLine(`Step 8: ${combinedNum} is not divisible by 4.`);
+  }*/
 
   //Final result
   printLine(
