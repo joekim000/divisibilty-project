@@ -13,6 +13,18 @@ function splitDigits(num) {
   return digits;
 }
 
+function splitTwoDigits(digits) {
+  const testNum = [];
+  if (digits.length === 1) {
+    testNum.push(digits[digits.length - 1]);
+  } else {
+    for (let index = digits.length - 2; index <= digits.length - 1; index++) {
+      testNum.push(digits[index]);
+    }
+  }
+  return testNum;
+}
+
 function isDivisibleBy2(num) {
   // Pure math check returning true or false (helpful later for Rule 6)
   const digits = splitDigits(num);
