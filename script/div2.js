@@ -58,6 +58,6 @@ form.addEventListener("submit", handleSubmit);
 const randomBtn = document.querySelector("#random-btn");
 
 randomBtn.addEventListener("click", () => {
-  numberInput.value = Math.floor(Math.random() * 100000) + 1;
+  numberInput.value = Math.floor(Math.random() * 10000) + 1;
   form.requestSubmit();
 });

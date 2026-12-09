@@ -31,7 +31,7 @@ function handleSubmit(event) {
   printLine(`Step two: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  // Step 3: Check the last digit to determine if divisibility of 2 is true
+  // Step 3: Check the last digit to determine if divisibility of 5 is true
 
   const testNum = digits[digits.length - 1];
   printLine(`Step 3: Pull out the ones digit: ${testNum}`);
@@ -58,6 +58,6 @@ form.addEventListener("submit", handleSubmit);
 const randomBtn = document.querySelector("#random-btn");
 
 randomBtn.addEventListener("click", () => {
-  numberInput.value = Math.floor(Math.random() * 100000) + 1;
+  numberInput.value = Math.floor(Math.random() * 10000) + 1;
   form.requestSubmit();
 });

@@ -39,3 +39,16 @@ function isDivisibleBy5(num) {
   }
   return isDivisible;
 }
+
+function isDivisibleBy10(num) {
+  const digits = splitDigits(num);
+  const testNum = digits[digits.length - 1];
+  let isDivisible;
+
+  if (testNum % 10 === 0) {
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
+}
