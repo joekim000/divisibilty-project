@@ -37,19 +37,19 @@ function handleSubmit(event) {
 
   printLine(`Step 3: Pull out the last two digits: ${testNum}`);
 
-  let isDivisible;
-  printLine(`Step 4: Check if ${testNum} is divisible by 2`);
-  if (testNum % 2 === 0) {
-    isDivisible = true;
-    printLine(`Step 5: ${testNum} is divisible by 2.`);
+  const combinedNum = combineTwoDigits(testNum);
+
+  printLine(`Step 4: Check if ${combinedNum} is divisible by 4`);
+
+  if (combinedNum % 4 === 0) {
+    printLine(`Step 5: ${combinedNum} is divisible by 4.`);
   } else {
-    isDivisible = false;
-    printLine(`Step 5: ${testNum} is not divisible by 2.`);
+    printLine(`Step 5: ${combinedNum} is not divisible by 4.`);
   }
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 2 = ${Math.floor(num / 2)} with a remainder of ${Math.abs(num) % 2}`,
+    `Final Result: ${num} ÷ 4 = ${Math.floor(num / 4)} with a remainder of ${Math.abs(num) % 4}`,
   );
 }
 form.addEventListener("submit", handleSubmit);

@@ -25,6 +25,14 @@ function splitTwoDigits(digits) {
   return testNum;
 }
 
+function combineTwoDigits(testNum) {
+  let combineTwoDigits = 0;
+  for (let index = 0; index <= testNum.length - 1; index++) {
+    combineTwoDigits += 10 ** (testNum.length - 1 - index) * testNum[index];
+  }
+  return combineTwoDigits;
+}
+
 function isDivisibleBy2(num) {
   // Pure math check returning true or false (helpful later for Rule 6)
   const digits = splitDigits(num);

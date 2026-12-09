@@ -21,14 +21,14 @@ function handleSubmit(event) {
   // 2. Print out your step-by-step paragraphs after each step of your algorithm
 
   // Step one: Print out the dividend
-  printLine(`Step one: You entered a dividend of ${num}`);
+  printLine(`Step 1: You entered a dividend of ${num}`);
 
   // Step 2: Separate the number into single digits.
 
   const digits = splitDigits(num);
   let absNum = Math.abs(num);
 
-  printLine(`Step two: Separate the dividend into single digits ${digits}`);
+  printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
   // Step 3: Check the last digit to determine if divisibility of 10 is true
@@ -38,13 +38,10 @@ function handleSubmit(event) {
 
   //Step 4: Check to see if the testNum is divisible by 10
 
-  let isDivisible;
   printLine(`Step 4: Check if ${testNum} is divisible by 10`);
   if (testNum % 10 === 0) {
-    isDivisible = true;
     printLine(`Step 5: ${testNum} is divisible by 10.`);
   } else {
-    isDivisible = false;
     printLine(`Step 5: ${testNum} is not divisible by 10.`);
   }
 
