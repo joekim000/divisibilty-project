@@ -26,7 +26,6 @@ function handleSubmit(event) {
   // Step 2: Separate the number into single digits.
 
   const digits = splitDigits(num);
-  let absNum = Math.abs(num);
 
   printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
@@ -47,7 +46,7 @@ function handleSubmit(event) {
 
   if (combinedNum % 2 === 0) {
     printLine(`Step 6: ${combinedNum} ÷ 2 = ${Math.floor(combinedNum / 2)}`);
-    if (combinedNum % 2 === 0 && (combinedNum / 2) % 2 === 0) {
+    if ((combinedNum / 2) % 2 === 0) {
       printLine(`Step 7: ${combinedNum / 2} ÷ 2 = ${combinedNum / 2 / 2}`);
     } else {
       printLine(`Step 7: ${combinedNum / 2} is not divisible by 2`);

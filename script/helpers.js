@@ -25,12 +25,35 @@ function splitTwoDigits(digits) {
   return testNum;
 }
 
+function splitThreeDigits(digits) {
+  const testNum = [];
+  if (digits.length === 1) {
+    testNum.push(digits[digits.length - 1]);
+  } else if (digits.length === 2) {
+    testNum.push(digits[digits.length - 2]);
+    testNum.push(digits[digits.length - 1]);
+  } else {
+    for (let index = digits.length - 3; index <= digits.length - 1; index++) {
+      testNum.push(digits[index]);
+    }
+  }
+  return testNum;
+}
+
 function combineTwoDigits(testNum) {
   let combineTwoDigits = 0;
   for (let index = 0; index <= testNum.length - 1; index++) {
     combineTwoDigits += 10 ** (testNum.length - 1 - index) * testNum[index];
   }
   return combineTwoDigits;
+}
+
+function combineThreeDigits(testNum) {
+  let combineThreeDigits = 0;
+  for (let index = 0; index <= testNum.length - 1; index++) {
+    combineThreeDigits += 10 ** (testNum.length - 1 - index) * testNum[index];
+  }
+  return combineThreeDigits;
 }
 
 function isDivisibleBy2(num) {
