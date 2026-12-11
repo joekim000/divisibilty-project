@@ -109,3 +109,17 @@ function isDivisibleBy4(num) {
   }
   return isDivisible;
 }
+
+function isDivisibleBy8(num) {
+  const digits = splitDigits(num);
+  const testNum = splitThreeDigits(digits);
+  const combinedNum = combineThreeDigits(testNum);
+  let isDivisible;
+
+  if (combinedNum % 8 === 0) {
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
+}
