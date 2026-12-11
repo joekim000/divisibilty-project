@@ -72,3 +72,17 @@ function isDivisibleBy10(num) {
   }
   return isDivisible;
 }
+
+function isDivisibleBy4(num) {
+  const digits = splitDigits(num);
+  const testNum = splitTwoDigits(digits);
+  const combinedNum = combineTwoDigits(testNum);
+  let isDivisible;
+
+  if (combinedNum % 4 === 0) {
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
+}
