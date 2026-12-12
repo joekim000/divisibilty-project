@@ -1,6 +1,9 @@
+import { splitDigits } from "./helpers.js";
+
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
 const outputScreen = document.querySelector("#output-screen");
+const randomBtn = document.querySelector("#random-btn");
 
 // Reusable helper to print one paragraph line at a time
 function printLine(text) {
@@ -46,12 +49,10 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 5 = ${Math.floor(num / 5)} with a remainder of ${Math.abs(num) % 5}`,
+    `Final Result: ${num} ÷ 5 = ${Math.trunc(num / 5)} with a remainder of ${Math.abs(num) % 5}`,
   );
 }
 form.addEventListener("submit", handleSubmit);
-
-const randomBtn = document.querySelector("#random-btn");
 
 randomBtn.addEventListener("click", () => {
   numberInput.value = Math.floor(Math.random() * 10000) + 1;

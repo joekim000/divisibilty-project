@@ -1,6 +1,6 @@
 // helpers.js — Shared helper functions (standard function declarations only)
 
-function splitDigits(num) {
+export function splitDigits(num) {
   // Move your existing Math.abs + do...while digit-splitting logic here
   // and return the digits array
   const digits = [];
@@ -13,7 +13,7 @@ function splitDigits(num) {
   return digits;
 }
 
-function splitTwoDigits(digits) {
+export function splitTwoDigits(digits) {
   const testNum = [];
   if (digits.length === 1) {
     testNum.push(digits[digits.length - 1]);
@@ -25,7 +25,7 @@ function splitTwoDigits(digits) {
   return testNum;
 }
 
-function splitThreeDigits(digits) {
+export function splitThreeDigits(digits) {
   const testNum = [];
   if (digits.length === 1) {
     testNum.push(digits[digits.length - 1]);
@@ -40,7 +40,7 @@ function splitThreeDigits(digits) {
   return testNum;
 }
 
-function combineTwoDigits(testNum) {
+export function combineTwoDigits(testNum) {
   let combineTwoDigits = 0;
   for (let index = 0; index <= testNum.length - 1; index++) {
     combineTwoDigits += 10 ** (testNum.length - 1 - index) * testNum[index];
@@ -48,7 +48,7 @@ function combineTwoDigits(testNum) {
   return combineTwoDigits;
 }
 
-function combineThreeDigits(testNum) {
+export function combineThreeDigits(testNum) {
   let combineThreeDigits = 0;
   for (let index = 0; index <= testNum.length - 1; index++) {
     combineThreeDigits += 10 ** (testNum.length - 1 - index) * testNum[index];
@@ -56,7 +56,7 @@ function combineThreeDigits(testNum) {
   return combineThreeDigits;
 }
 
-function isDivisibleBy2(num) {
+export function isDivisibleBy2(num) {
   // Pure math check returning true or false (helpful later for Rule 6)
   const digits = splitDigits(num);
   const testNum = digits[digits.length - 1];
@@ -70,7 +70,7 @@ function isDivisibleBy2(num) {
   return isDivisible;
 }
 
-function isDivisibleBy5(num) {
+export function isDivisibleBy5(num) {
   const digits = splitDigits(num);
   const testNum = digits[digits.length - 1];
   let isDivisible;
@@ -83,7 +83,7 @@ function isDivisibleBy5(num) {
   return isDivisible;
 }
 
-function isDivisibleBy10(num) {
+export function isDivisibleBy10(num) {
   const digits = splitDigits(num);
   const testNum = digits[digits.length - 1];
   let isDivisible;
@@ -96,7 +96,7 @@ function isDivisibleBy10(num) {
   return isDivisible;
 }
 
-function isDivisibleBy4(num) {
+export function isDivisibleBy4(num) {
   const digits = splitDigits(num);
   const testNum = splitTwoDigits(digits);
   const combinedNum = combineTwoDigits(testNum);
@@ -110,7 +110,7 @@ function isDivisibleBy4(num) {
   return isDivisible;
 }
 
-function isDivisibleBy8(num) {
+export function isDivisibleBy8(num) {
   const digits = splitDigits(num);
   const testNum = splitThreeDigits(digits);
   const combinedNum = combineThreeDigits(testNum);
