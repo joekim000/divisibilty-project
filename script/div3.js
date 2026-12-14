@@ -1,4 +1,4 @@
-import { splitDigits, addDigits } from "./helpers.js";
+import { splitDigits, addDigits, isValidDividend } from "./helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -15,6 +15,12 @@ function printLine(text) {
 function handleSubmit(event) {
   event.preventDefault();
   outputScreen.innerHTML = ""; // Clears previous run when submitted again
+  if (!isValidDividend(numberInput.value)) {
+    printLine(
+      "Not a valid input! Please enter an integer between -1,000,000,000 and 1,000,000,000.",
+    );
+    return;
+  }
 
   const num = Number(numberInput.value);
 
@@ -41,7 +47,7 @@ function handleSubmit(event) {
   if (digitSum % 3 === 0) {
     printLine(`Step 4: ${digitSum} is divisible by 3.`);
   } else {
-    printLine(`Step 4: ${digitSum} is not divisible by 3.`)
+    printLine(`Step 4: ${digitSum} is not divisible by 3.`);
   }
 
   //Final result

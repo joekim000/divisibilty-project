@@ -1,4 +1,4 @@
-import { splitDigits, addDigits } from "./helpers.js";
+import { splitDigits, addDigits, isValidDividend } from "./helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -17,6 +17,12 @@ function handleSubmit(event) {
   outputScreen.innerHTML = ""; // Clears previous run when submitted again
 
   const num = Number(numberInput.value);
+  if (!isValidDividend(numberInput.value)) {
+    printLine(
+      "Not a valid input! Please enter an integer between -1,000,000,000 and 1,000,000,000.",
+    );
+    return;
+  }
 
   // 1. Write your algorithm logic here
   // (Do your math, variables, and if/else checks first)
@@ -41,7 +47,7 @@ function handleSubmit(event) {
   if (digitSum % 9 === 0) {
     printLine(`Step 4: ${digitSum} is divisible by 9.`);
   } else {
-    printLine(`Step 4: ${digitSum} is not divisible by 9.`)
+    printLine(`Step 4: ${digitSum} is not divisible by 9.`);
   }
 
   //Final result

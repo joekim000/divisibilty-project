@@ -1,5 +1,15 @@
 // helpers.js — Shared helper functions (standard function declarations only)
 
+export function isValidDividend(input, min = -1e9, max = 1e9) {
+  const rawInput = input.trim();
+  const num = Number(rawInput);
+
+  if (rawInput === "" || !Number.isInteger(num) || num < min || num > max) {
+    return false;
+  }
+  return true;
+}
+
 export function splitDigits(num) {
   // Move your existing Math.abs + do...while digit-splitting logic here
   // and return the digits array
@@ -147,7 +157,7 @@ export function isDivisibleBy3(num) {
 
 export function isDivisibleBy6(num) {
   let isDivisible;
-  if (isDivisibleBy2(num) && isDivisibleBy3(num)){
+  if (isDivisibleBy2(num) && isDivisibleBy3(num)) {
     isDivisible = true;
   } else {
     isDivisible = false;

@@ -1,4 +1,9 @@
-import { splitDigits, splitTwoDigits, combineTwoDigits } from "./helpers.js";
+import {
+  splitDigits,
+  splitTwoDigits,
+  combineTwoDigits,
+  isValidDividend,
+} from "./helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -15,6 +20,12 @@ function printLine(text) {
 function handleSubmit(event) {
   event.preventDefault();
   outputScreen.innerHTML = ""; // Clears previous run when submitted again
+  if (!isValidDividend(numberInput.value)) {
+    printLine(
+      "Not a valid input! Please enter an integer between -1,000,000,000 and 1,000,000,000.",
+    );
+    return;
+  }
 
   const num = Number(numberInput.value);
 
