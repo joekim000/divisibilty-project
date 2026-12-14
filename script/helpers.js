@@ -154,3 +154,16 @@ export function isDivisibleBy6(num) {
   }
   return isDivisible;
 }
+
+export function isDivisibleBy9(num) {
+  const digits = splitDigits(num);
+  let digitSum = addDigits(digits);
+  let isDivisible;
+
+  if (digitSum % 9 === 0) {
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
+}
