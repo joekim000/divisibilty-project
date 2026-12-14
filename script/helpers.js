@@ -144,3 +144,13 @@ export function isDivisibleBy3(num) {
   }
   return isDivisible;
 }
+
+export function isDivisibleBy6(num) {
+  let isDivisible;
+  if (isDivisibleBy2(num) && isDivisibleBy3(num)){
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
+}
