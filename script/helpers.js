@@ -132,6 +132,15 @@ export function isDivisibleBy8(num) {
   return isDivisible;
 }
 
-export function name(params) {
-  
+export function isDivisibleBy3(num) {
+  const digits = splitDigits(num);
+  let digitSum = addDigits(digits);
+  let isDivisible;
+
+  if (digitSum % 3 === 0) {
+    isDivisible = true;
+  } else {
+    isDivisible = false;
+  }
+  return isDivisible;
 }

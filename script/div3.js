@@ -34,10 +34,7 @@ function handleSubmit(event) {
   numberInput.value = "";
 
   // Step 3: Take the sum of the single digits
-  let digitSum = 0;
-  for (let index = 0; index < digits.length; index++) {
-    digitSum += digits[index];
-  }
+  let digitSum = addDigits(digits);
   printLine(`Step 3: Add up the digits to get the sum: ${digitSum}`);
 
   //Step 4: Determine if  sum is divisible by 3
