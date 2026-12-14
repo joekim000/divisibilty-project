@@ -13,6 +13,14 @@ export function splitDigits(num) {
   return digits;
 }
 
+export function addDigits(digits) {
+  let digitSum = 0;
+  for (let index = 0; index < digits.length; index++) {
+    digitSum += digits[index];
+  }
+  return digitSum;
+}
+
 export function splitTwoDigits(digits) {
   const testNum = [];
   if (digits.length === 1) {
@@ -122,4 +130,8 @@ export function isDivisibleBy8(num) {
     isDivisible = false;
   }
   return isDivisible;
+}
+
+export function name(params) {
+  
 }

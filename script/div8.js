@@ -70,7 +70,7 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 8 = ${Math.trunc(num / 4)} with a remainder of ${Math.abs(num) % 4}`,
+    `Final Result: ${num} ÷ 8 = ${Math.trunc(num / 4)} with a remainder of ${num % 4}`,
   );
 }
 form.addEventListener("submit", handleSubmit);

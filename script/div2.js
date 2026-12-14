@@ -49,7 +49,7 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 2 = ${Math.trunc(num / 2)} with a remainder of ${Math.abs(num) % 2}`,
+    `Final Result: ${num} ÷ 2 = ${Math.trunc(num / 2)} with a remainder of ${num % 2}`,
   );
 }
 form.addEventListener("submit", handleSubmit);

@@ -49,7 +49,7 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 10 = ${Math.trunc(num / 10)} with a remainder of ${Math.abs(num) % 10}`,
+    `Final Result: ${num} ÷ 10 = ${Math.trunc(num / 10)} with a remainder of ${num % 10}`,
   );
 }
 form.addEventListener("submit", handleSubmit);
