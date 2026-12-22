@@ -4,11 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Divisibility by 10</title>
-    <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../style-navbar.css" />
-    <link rel="stylesheet" href="../style-div.css" />
-    <script type="module" src="../script/helpers.js"></script>
-    <script type="module" src="../script/div10.js"></script>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <link rel="stylesheet" href="../styles/style-navbar.css" />
+    <link rel="stylesheet" href="../styles/style-div.css" />
+    <script type="module" src="../script//main/div10.js"></script>
   </head>
   <body>
     <header>
@@ -46,8 +45,12 @@
       <form id="number-form">
         <label for="user-number" id="label">Enter your Dividend:</label>
         <input type="number" id="user-number" required />
-        <button type="submit">Run the Divisibility test</button>
-        <button type="button" id="random-btn">Use a Random Dividend</button>
+        <div class="button-group">
+          <button type="submit" class="form-button">Submit</button>
+          <button type="button" class="form-button" id="random-btn">
+            Random
+          </button>
+        </div>
       </form>
 
       <div id="output-screen"></div>
