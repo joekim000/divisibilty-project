@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+  margin: 0px;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+/* style.css */
+body {
+  font-size: 1.5rem;
+}
+
+main {
+  padding: 1px;
+  margin: 1.5rem;
+}
+
+h1 {
+  padding: 5px;
+  font-size: 3rem;
+}
+
+h2 {
+  padding: 1px;
+  margin: 1.5rem;
+  font-size: 1.75rem;
+}
