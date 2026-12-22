@@ -12,19 +12,6 @@ export function isValidDividend(input, min = -1e9, max = 1e9) {
   return true;
 }
 
-export function splitDigits(num) {
-  // Move your existing Math.abs + do...while digit-splitting logic here
-  // and return the digits array
-  const digits = [];
-  let absNum = Math.abs(num);
-
-  do {
-    digits.unshift(absNum % 10);
-    absNum = Math.floor(absNum / 10);
-  } while (absNum > 0);
-  return digits;
-}
-
 export function addDigits(digits) {
   let digitSum = 0;
   for (let index = 0; index < digits.length; index++) {
