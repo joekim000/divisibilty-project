@@ -1,4 +1,4 @@
-import { splitDigits, isValidDividend } from "./helpers.js";
+import { splitDigits, isValidDividend } from "../helpers/helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -29,33 +29,26 @@ function handleSubmit(event) {
 
   // 2. Print out your step-by-step paragraphs after each step of your algorithm
 
-  // Step one: Print out the dividend
   printLine(`Step 1: You entered a dividend of ${num}`);
-
-  // Step 2: Separate the number into single digits.
 
   const digits = splitDigits(num);
 
   printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  // Step 3: Check the last digit to determine if divisibility of 2 is true
-
   const testNum = digits[digits.length - 1];
   printLine(`Step 3: Pull out the ones digit: ${testNum}`);
 
-  //Step 4: Check to see if the testNum is divisible by 2
-
-  printLine(`Step 4: Check if ${testNum} is divisible by 2`);
-  if (testNum % 2 === 0) {
-    printLine(`Step 5: ${testNum} is divisible by 2.`);
+  printLine(`Step 4: Check if ${testNum} is divisible by 5`);
+  if (testNum % 5 === 0) {
+    printLine(`Step 5: ${testNum} is divisible by 5.`);
   } else {
-    printLine(`Step 5: ${testNum} is not divisible by 2.`);
+    printLine(`Step 5: ${testNum} is not divisible by 5.`);
   }
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 2 = ${Math.trunc(num / 2)} with a remainder of ${num % 2}`,
+    `Final Result: ${num} ÷ 5 = ${Math.trunc(num / 5)} with a remainder of ${num % 5}`,
   );
 }
 form.addEventListener("submit", handleSubmit);

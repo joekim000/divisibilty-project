@@ -1,8 +1,9 @@
-import { isValidDividend } from "./helpers.js";
+import { splitDigits, isValidDividend } from "./helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
 const outputScreen = document.querySelector("#output-screen");
+const randomBtn = document.querySelector("#random-btn");
 
 // Reusable helper to print one paragraph line at a time
 function printLine(text) {
@@ -26,16 +27,31 @@ function handleSubmit(event) {
   // 1. Write your algorithm logic here
   // (Do your math, variables, and if/else checks first)
 
-  // 2. Print out your step-by-step paragraphs at the end
-  printLine(`Step 1: You entered a dividend of ${num}`);
-  printLine(`Step 2: Every whole number is divisible by 1.`);
-  printLine(`Final Result: ${num} ÷ 1 = ${num}`);
+  // 2. Print out your step-by-step paragraphs after each step of your algorithm
 
+  printLine(`Step 1: You entered a dividend of ${num}`);
+
+  const digits = splitDigits(num);
+
+  printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
+
+  const testNum = digits.slice(-1);
+  printLine(`Step 3: Pull out the ones digit: ${testNum}`);
+
+  printLine(`Step 4: Check if ${testNum} is divisible by 2`);
+  if (testNum % 2 === 0) {
+    printLine(`Step 5: ${testNum} is divisible by 2.`);
+  } else {
+    printLine(`Step 5: ${testNum} is not divisible by 2.`);
+  }
+
+  //Final result
+  printLine(
+    `Final Result: ${num} ÷ 2 = ${Math.trunc(num / 2)} with a remainder of ${Math.abs(num % 2)}`,
+  );
 }
 form.addEventListener("submit", handleSubmit);
-
-const randomBtn = document.querySelector("#random-btn");
 
 randomBtn.addEventListener("click", () => {
   numberInput.value = Math.floor(Math.random() * 10000) + 1;
