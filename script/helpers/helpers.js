@@ -1,5 +1,7 @@
-// helpers.js — Shared helper functions (standard function declarations only)
-
+/**
+ * - Validates whether a trimmed input string parses to an integer within [min, max].
+ * - Example: isValidDividend("42") -> true
+ */
 export function isValidDividend(input, min = -1e9, max = 1e9) {
   const rawInput = input.trim();
   const num = Number(rawInput);
