@@ -1,4 +1,5 @@
-import { splitDigits, addDigits, isValidDividend } from "./helpers.js";
+import { isValidDividend } from "../helpers/helpers.js";
+import { splitDigits, sumDigits } from "../helpers/digit-helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -36,7 +37,7 @@ function handleSubmit(event) {
   printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  let digitSum = addDigits(digits);
+  let digitSum = sumDigits(digits);
   printLine(`Step 3: Add up the digits to get the sum: ${digitSum}`);
 
   if (digitSum % 3 === 0) {
@@ -47,7 +48,7 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 3 = ${Math.trunc(num / 3)} with a remainder of ${num % 3}`,
+    `Final Result: ${num} ÷ 3 = ${Math.trunc(num / 3)} with a remainder of ${Math.abs(num % 3)}`,
   );
 }
 form.addEventListener("submit", handleSubmit);
