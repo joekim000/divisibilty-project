@@ -1,4 +1,4 @@
-import { isDivisibleBy6, isValidDividend } from "./helpers.js";
+import { isValidDividend, isDivisibleBy } from "../helpers/helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -29,19 +29,24 @@ function handleSubmit(event) {
 
   // 2. Print out your step-by-step paragraphs after each step of your algorithm
 
-  // Step one: Print out the dividend
   printLine(`Step 1: You entered a dividend of ${num}`);
 
-  // Step 2: Check if  dividend is divisible by 2 and 3
-  if (isDivisibleBy6(num)) {
-    printLine(`Step 2: ${num} is divisible by both 2 and 3.`);
+  const by2 = isDivisibleBy(num, 2);
+  const by3 = isDivisibleBy(num, 3);
+
+  if (by2 && by3) {
+    printLine(
+      `Step 2: ${num} is divisible by 2 (${by2}) and by 3 (${by3}), so it is divisible by 6.`,
+    );
   } else {
-    printLine(`Step 2: ${num} is not divisible by both 2 and 3.`);
+    printLine(
+      `Step 2: ${num} is divisible by 2 (${by2}) and by 3 (${by3}), so it is not divisible by 6.`,
+    );
   }
 
-  //Final result
+  // Final result
   printLine(
-    `Final Result: ${num} ÷ 6 = ${Math.trunc(num / 6)} with a remainder of ${num % 6}`,
+    `Final Result: ${num} ÷ 6 = ${Math.trunc(num / 6)} with a remainder of ${Math.abs(num % 6)}`,
   );
 }
 form.addEventListener("submit", handleSubmit);

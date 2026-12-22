@@ -1,24 +1,3 @@
-export function isDivisibleBy2(num) {
-  const numArray = splitIntegerDigits(num);
-
-  if (numArray.at(-1) % 2 === 0) {
-    return true;
-  } else {
-    return false;
-  }
-}
-
-export function isDivisibleBy3(num) {
-  const numArray = splitIntegerDigits(num);
-  const digitSum = sumDigits(numArray);
-
-  if (digitSum % 3 === 0) {
-    return true;
-  } else {
-    return false;
-  }
-}
-
 // ============================================================================
 // Digit Manipulation
 // ============================================================================

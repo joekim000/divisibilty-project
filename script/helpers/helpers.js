@@ -12,12 +12,16 @@ export function isValidDividend(input, min = -1e9, max = 1e9) {
   return true;
 }
 
-export function addDigits(digits) {
-  let digitSum = 0;
-  for (let index = 0; index < digits.length; index++) {
-    digitSum += digits[index];
+/**
+ * - Checks whether a number is evenly divisible by a divisor.
+ * - Example: isDivisibleBy(12, 3) -> true
+ */
+export function isDivisibleBy(num, divisor) {
+  if (num % divisor === 0) {
+    return true;
+  } else {
+    return false;
   }
-  return digitSum;
 }
 
 export function splitTwoDigits(digits) {
