@@ -1,4 +1,5 @@
-import { splitDigits, isValidDividend } from "../helpers/helpers.js";
+import { isValidDividend } from "../helpers/helpers.js";
+import { splitDigits } from "../helpers/digit-helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -36,7 +37,7 @@ function handleSubmit(event) {
   printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  const testNum = digits[digits.length - 1];
+  const testNum = digits.at(-1);
   printLine(`Step 3: Pull out the ones digit: ${testNum}`);
 
   printLine(`Step 4: Check if ${testNum} is divisible by 5`);
@@ -48,7 +49,8 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 5 = ${Math.trunc(num / 5)} with a remainder of ${num % 5}`,
+    `Final Result: ${num} ÷ 5 = ${Math.trunc(num / 5)} with a remainder of ${Math.abs
+      (num % 5)}`,
   );
 }
 form.addEventListener("submit", handleSubmit);
