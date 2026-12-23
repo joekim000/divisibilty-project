@@ -1,4 +1,5 @@
-import { splitDigits, splitThreeDigits, combineThreeDigits, isValidDividend } from "./helpers.js";
+import { isValidDividend } from "../helpers/helpers.js";
+import { splitDigits, combineDigits } from "../helpers/digit-helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -29,23 +30,18 @@ function handleSubmit(event) {
 
   // 2. Print out your step-by-step paragraphs after each step of your algorithm
 
-  // Step one: Print out the dividend
   printLine(`Step 1: You entered a dividend of ${num}`);
-
-  // Step 2: Separate the number into single digits.
 
   const digits = splitDigits(num);
 
   printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  // Step 3: Check the last three digits to determine if divisibility of 8 is true
-
-  const testNum = splitThreeDigits(digits);
+  const testNum = digits.slice(-3);
 
   printLine(`Step 3: Pull out the last three digits: ${testNum}`);
 
-  const combinedNum = combineThreeDigits(testNum);
+  const combinedNum = combineDigits(testNum);
 
   printLine(`Step 4: Check if ${combinedNum} is divisible by 8`);
 
@@ -54,19 +50,23 @@ function handleSubmit(event) {
   );
 
   if (combinedNum % 2 === 0) {
-    printLine(`Step 6: ${combinedNum} ÷ 2 = ${Math.floor(combinedNum / 2)}`);
-    if ((combinedNum / 2) % 2 === 0) {
-      printLine(`Step 7: ${combinedNum / 2} ÷ 2 = ${combinedNum / 2 / 2}`);
-      if ((combinedNum / 2 / 2) % 2 === 0) {
-        printLine(
-          `Step 8: ${combinedNum / 2 / 2} ÷ 2 = ${combinedNum / 2 / 2 / 2}`,
-        );
+    const half1 = combinedNum / 2;
+    printLine(`Step 6: ${combinedNum} ÷ 2 = ${half1}`);
+
+    if (half1 % 2 === 0) {
+      const half2 = half1 / 2;
+      printLine(`Step 7: ${half1} ÷ 2 = ${half2}`);
+
+      if (half2 % 2 === 0) {
+        const half3 = half2 / 2;
+        printLine(`Step 8: ${half2} ÷ 2 = ${half3}`);
+        printLine(`Step 9: ${combinedNum} is divisible by 8`);
       } else {
-        printLine(`Step 8: ${combinedNum / 2 / 2} is not divisible by 2`);
+        printLine(`Step 8: ${half2} is not divisible by 2`);
         printLine(`Step 9: ${combinedNum} is not divisible by 8`);
       }
     } else {
-      printLine(`Step 7: ${combinedNum / 2} is not divisible by 2`);
+      printLine(`Step 7: ${half1} is not divisible by 2`);
       printLine(`Step 8: ${combinedNum} is not divisible by 8`);
     }
   } else {
@@ -74,9 +74,9 @@ function handleSubmit(event) {
     printLine(`Step 7: ${combinedNum} is not divisible by 8`);
   }
 
-  //Final result
+  // Final result
   printLine(
-    `Final Result: ${num} ÷ 8 = ${Math.trunc(num / 4)} with a remainder of ${num % 4}`,
+    `Final Result: ${num} ÷ 8 = ${Math.trunc(num / 8)} with a remainder of ${Math.abs(num % 8)}`,
   );
 }
 form.addEventListener("submit", handleSubmit);
