@@ -1,9 +1,5 @@
-import {
-  splitDigits,
-  splitTwoDigits,
-  combineTwoDigits,
-  isValidDividend,
-} from "./helpers.js";
+import { isValidDividend } from "../helpers/helpers.js";
+import { splitDigits, combineDigits } from "../helpers/digit-helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -34,23 +30,18 @@ function handleSubmit(event) {
 
   // 2. Print out your step-by-step paragraphs after each step of your algorithm
 
-  // Step one: Print out the dividend
   printLine(`Step 1: You entered a dividend of ${num}`);
-
-  // Step 2: Separate the number into single digits.
 
   const digits = splitDigits(num);
 
   printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  // Step 3: Check the last two digits to determine if divisibility of 4 is true
-
-  const testNum = splitTwoDigits(digits);
+  const testNum = digits.slice(-2);
 
   printLine(`Step 3: Pull out the last two digits: ${testNum}`);
 
-  const combinedNum = combineTwoDigits(testNum);
+  const combinedNum = combineDigits(testNum);
 
   printLine(`Step 4: Check if ${combinedNum} is divisible by 4`);
 
@@ -73,7 +64,7 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 4 = ${Math.trunc(num / 4)} with a remainder of ${num % 4}`,
+    `Final Result: ${num} ÷ 4 = ${Math.trunc(num / 4)} with a remainder of ${Math.abs(num % 4)}`,
   );
 }
 form.addEventListener("submit", handleSubmit);
