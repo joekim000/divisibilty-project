@@ -1,4 +1,5 @@
-import { splitDigits, addDigits, isValidDividend } from "./helpers.js";
+import { isValidDividend } from "../helpers/helpers.js";
+import { splitDigits, sumDigits } from "../helpers/digit-helpers.js";
 
 const form = document.querySelector("#number-form");
 const numberInput = document.querySelector("#user-number");
@@ -29,21 +30,16 @@ function handleSubmit(event) {
 
   // 2. Print out your step-by-step paragraphs after each step of your algorithm
 
-  // Step one: Print out the dividend
   printLine(`Step 1: You entered a dividend of ${num}`);
-
-  // Step 2: Separate the number into single digits.
 
   const digits = splitDigits(num);
 
   printLine(`Step 2: Separate the dividend into single digits ${digits}`);
   numberInput.value = "";
 
-  // Step 3: Take the sum of the single digits
-  let digitSum = addDigits(digits);
+  let digitSum = sumDigits(digits);
   printLine(`Step 3: Add up the digits to get the sum: ${digitSum}`);
 
-  //Step 4: Determine if  sum is divisible by 9
   if (digitSum % 9 === 0) {
     printLine(`Step 4: ${digitSum} is divisible by 9.`);
   } else {
@@ -52,7 +48,7 @@ function handleSubmit(event) {
 
   //Final result
   printLine(
-    `Final Result: ${num} ÷ 9 = ${Math.trunc(num / 9)} with a remainder of ${num % 9}`,
+    `Final Result: ${num} ÷ 9 = ${Math.trunc(num / 9)} with a remainder of ${Math.abs(num % 9)}`,
   );
 }
 form.addEventListener("submit", handleSubmit);
